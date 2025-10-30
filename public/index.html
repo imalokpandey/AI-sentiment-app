@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Sentiment Analyzer</title>
+</head>
+<body>
+  <h1>Sentiment Analyzer</h1>
+  <textarea id="inputText" rows="5" cols="40" placeholder="Enter text..."></textarea>
+  <button onclick="analyzeSentiment()">Analyze</button>
+  <h3 id="result"></h3>
+
+  <script>
+    async function analyzeSentiment() {
+      const text = document.getElementById("inputText").value;
+      const res = await fetch("/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      document.getElementById("result").innerText = "Sentiment: " + data.sentiment;
+    }
+  </script>
+</body>
+</html>
